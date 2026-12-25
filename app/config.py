@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     # Backend webhook
     mana_backend_webhook_url: str = Field(env="MANA_BACKEND_WEBHOOK_URL")
     mana_backend_api_key: str = Field(env="MANA_BACKEND_API_KEY")
+    service_api_key: str = Field(default="", env="SERVICE_API_KEY")
     webhook_timeout_seconds: int = Field(default=5)
 
     # Model paths

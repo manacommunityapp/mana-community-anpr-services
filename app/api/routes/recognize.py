@@ -9,7 +9,9 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks, status
+from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, BackgroundTasks, status
+
+from app.api.security import require_anpr_auth
 
 from app.core.pipeline import RecognitionStatus
 from app.dependencies import PipelineDep, EventLoggerDep, WebhookDep
@@ -20,7 +22,11 @@ from app.utils.image_utils import load_image_bytes, load_image_base64
 from app.utils.logger import get_logger
 
 log = get_logger(__name__)
-router = APIRouter(prefix="/api/v1/anpr", tags=["ANPR Recognition"])
+router = APIRouter(
+    prefix="/api/v1/anpr",
+    tags=["ANPR Recognition"],
+    dependencies=[Depends(require_anpr_auth)],
+)
 
 
 async def _process_and_log(

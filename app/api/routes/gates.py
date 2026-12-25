@@ -2,12 +2,18 @@
 app/api/routes/gates.py — Gate configuration and event history endpoints.
 """
 from typing import Optional, List
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
+
+from app.api.security import require_anpr_auth
 
 from app.dependencies import EventLoggerDep, StreamManagerDep, SettingsDep
 from app.models.schemas import GateEventResponse, GateStatusResponse, GateDirection
 
-router = APIRouter(prefix="/api/v1/anpr/gates", tags=["Gate Management"])
+router = APIRouter(
+    prefix="/api/v1/anpr/gates",
+    tags=["Gate Management"],
+    dependencies=[Depends(require_anpr_auth)],
+)
 
 
 @router.get("", summary="List all configured gate cameras and stream status")

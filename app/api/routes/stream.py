@@ -1,12 +1,18 @@
 ﻿"""
 app/api/routes/stream.py — RTSP stream start/stop management endpoints.
 """
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
+
+from app.api.security import require_anpr_auth
 
 from app.dependencies import StreamManagerDep
 from app.models.schemas import StreamStartRequest, StreamStopRequest, GateStatusResponse
 
-router = APIRouter(prefix="/api/v1/anpr/stream", tags=["RTSP Stream Management"])
+router = APIRouter(
+    prefix="/api/v1/anpr/stream",
+    tags=["RTSP Stream Management"],
+    dependencies=[Depends(require_anpr_auth)],
+)
 
 
 @router.post("/start", summary="Start RTSP stream processing for a gate")
