@@ -20,7 +20,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy opencv-python-headless Pillow structlog fastapi pydantic-settings pytest pytest-asyncio pytest-cov
       - name: Run Unit Tests with Coverage
-        run: pytest tests/unit --cov=. --cov-report=term-missing --cov-report=xml:coverage.xml
+        run: pytest tests/unit --cov-report=term-missing --cov-report=xml:coverage.xml
       - name: Upload Coverage Report
         if: always()
         uses: actions/upload-artifact@v4
